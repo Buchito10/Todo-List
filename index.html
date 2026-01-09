@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Todo List</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <header class="container">
+    <h1>Todo List</h1>
+  </header>
+
+  <!-- Sección para agregar tareas -->
+  <main class="container">
+    <section class="card" aria-labelledby="add-task-title">
+      <h2 id="add-task-title">Nueva tarea</h2>
+
+      <!-- Form de la nueva tarea -->
+      <form id="task-form" class="task-form" autocomplete="off">
+        <label class="sr-only" for="task-input">Escribe una tarea</label>
+        <input
+          id="task-input"
+          type="text"
+          placeholder="Ej. Jugar Warzone"
+          maxlength="120"
+        />
+        <button type="submit" id="add-btn">Agregar</button>
+      </form>
+
+      <!-- Sección de filtros -->
+      <div class="row">
+        <div class="filters" role="group" aria-label="Filtros de tareas">
+          <button class="filter-btn active" data-filter="all" type="button">Todas</button>
+          <button class="filter-btn" data-filter="pending" type="button">Pendientes</button>
+          <button class="filter-btn" data-filter="done" type="button">Completadas</button>
+        </div>
+
+        <!-- Contador de pendientes -->
+        <div class="counter" aria-live="polite">
+          Pendientes: <strong id="pending-count">0</strong>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sección de la lista de tareas -->
+    <section class="card" aria-labelledby="list-title">
+      <h2 id="list-title">Tus tareas</h2>
+
+      <ul id="task-list" class="task-list" aria-label="Lista de tareas">
+        <!-- Aqui se mostrará la lista de tareas -->
+      </ul>
+
+      <p id="empty-state" class="empty-state">
+        No hay tareas aún.
+        <!-- En caso de que la lista este vacía -->
+      </p>
+    </section>
+  </main>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
